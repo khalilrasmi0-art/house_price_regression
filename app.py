@@ -199,6 +199,8 @@ with pred_col1:
     input_bathrooms = st.slider("Bathrooms", min_value=int(df["Bathrooms"].min()), max_value=int(df["Bathrooms"].max()*2), value=int(df["Bathrooms"].mean()))
     input_age = st.number_input("House Age (Years)", min_value=0, max_value=100, value=int(df["House_Age"].mean()))
     input_distance = st.number_input("Distance to City Center (KM)", min_value=0.0, max_value=100.0, value=float(df["Distance_KM"].mean()))
+    
+    predict_clicked = st.button("🔮 Predict House Price")
 
 # Preprocess the input fields using the exact same transforms
 input_dict = {
@@ -228,5 +230,10 @@ pred_original = target_scaler.inverse_transform(pred_scaled.reshape(-1, 1)).flat
 
 with pred_col2:
     st.markdown("### Prediction Result")
-    st.metric(label=f"Predicted House Price ({selected_model_name})", value=f"${pred_original:,.2f}")
+    if predict_clicked:
+        st.success("Prediction calculated successfully!")
+        st.metric(label=f"Predicted House Price ({selected_model_name})", value=f"${pred_original:,.2f}")
+    else:
+        st.info("Adjust the inputs on the left and click the **Predict House Price** button to see the prediction result.")
+    st.markdown("---")
     st.info("Note: The inputs are preprocessed according to their skewness properties determined during model training, and the target variable is transformed back to its original dollar scale.")
